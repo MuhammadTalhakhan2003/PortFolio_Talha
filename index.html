@@ -29,7 +29,7 @@
       // Apply the theme before first paint so there is no flash: ?theme= in the link wins, then the saved choice.
       try {
         var q = new URLSearchParams(location.search).get('theme')
-        var t = /^(classic|light|dark|terminal|mughal)$/.test(q || '') ? q : localStorage.getItem('theme')
+        var t = /^(classic|onyx|light|dark|terminal|mughal)$/.test(q || '') ? q : localStorage.getItem('theme')
         document.documentElement.setAttribute('data-theme', t || 'classic')
       } catch (e) {}
     </script>

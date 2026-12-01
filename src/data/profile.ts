@@ -27,6 +27,7 @@ export const profile = {
 
 /** Words the hero headline cycles through: "I build …". */
 export const builds = [
+  'studios you conduct with your bare hands.',
   '3D games that race through Karachi.',
   'lead lists that rank who to call first.',
   'CI that tests any repo with zero config.',
@@ -46,7 +47,7 @@ export const builds = [
 ]
 
 export const lede =
-  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, the newest being Lahore Rush, a 3D 125 bike runner through 37 real places of Lahore and the sequel to my Karachi street racer Rikshaw Rush, both built with Three.js and Blender and running right in the browser, and SaaSquatch Signal, a lead-intelligence tool that turns a raw lead list into a ranked, verified call sheet with AI-written openers, alongside Prova, a self-hosted CI platform that builds any repository with zero config and uses AI to explain why a build broke, Hivewright, a multi-agent AI runtime where a team of specialist agents plans, delegates and reviews its own work live, Qasid, an AI salesperson that answers WhatsApp customers in Urdu, Roman Urdu and English, Bretlify, a browser-based design editor with AI layouts and live collaboration, CareerPilot, an AI job-application copilot that writes from your own CV with citations, Pocketsplit, a live trip-expense splitter with a shareable polaroid recap, Mesmer, an AI video clipper, Hirova, an AI job finder, and FileFlip, a free toolkit of 61 PDF and image tools with no sign-up.'
+  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, from Maestro, a computer-vision studio you conduct with your hands, to 3D browser games set in Lahore and Karachi, multi-agent AI, developer tools and FileFlip, a free toolkit of 61 PDF and image tools. Every one of them is below, with live links and source code.'
 
 export const links: Link[] = [
   { label: 'GitHub', url: GH },
@@ -97,12 +98,31 @@ export const launch: Launch = {
 
 /** Hero "Just launched" pill: points at the newest product's row in Selected work. */
 export const newest = {
-  name: 'Lahore Rush',
-  blurb: 'a 3D 125 bike runner through Lahore, in your browser',
-  anchor: '#lahore',
+  name: 'Maestro',
+  blurb: 'draw, write and present with your bare hands',
+  anchor: '#maestro',
 }
 
 export const featured: Featured[] = [
+  {
+    name: 'Maestro',
+    category: 'vision',
+    kind: 'Computer vision · New',
+    credit: 'Solo build',
+    summary: 'A creative studio you conduct with your hands. An ordinary webcam tracks both hands in real time and Maestro turns gestures into drawing, writing, maths and presenting: sketch with a fingertip, pinch to move and zoom, open your palm for a radial menu, write in the air and watch it become typed text, or step inside the canvas in presenter mode.',
+    highlights: [
+      'Handwriting read by a CNN I trained on 131,600 EMNIST characters (89.47% test accuracy), exported to ONNX and run through OpenCV DNN. Write “7 + 4 =” in the air and it writes back 11',
+      'MediaPipe tracks 21 landmarks per hand at 30 fps on a laptop CPU, with rotation-invariant gestures, pinch hysteresis and One-Euro smoothing on a multithreaded pipeline',
+      'Rough sketches snap into exact shapes by contour analysis, doodles become icons with a $P point-cloud recogniser, and selfie segmentation puts you inside the canvas with the ink in front of or behind you',
+    ],
+    stack: ['Python', 'OpenCV', 'MediaPipe', 'PyTorch', 'ONNX', 'NumPy', 'pytest'],
+    links: [
+      { label: 'Open Maestro', url: 'https://maestro-gestures.vercel.app' },
+      { label: 'Code', url: `${GH}/Maestro` },
+    ],
+    image: { src: asset('images/maestro.webp'), width: 1200, height: 675, alt: 'Maestro: a glowing neon kaleidoscope mandala drawn in the air and touched by a hand skeleton, beside the title MAESTRO and the tagline Conduct your canvas' },
+    video: { src: 'https://maestro-gestures.vercel.app/assets/maestro_demo.mp4', label: 'Play the Maestro demo video (84 seconds)' },
+  },
   {
     name: 'Lahore Rush',
     category: 'games',
@@ -380,7 +400,7 @@ export const metrics = [
 ]
 
 /** Scrolling ticker under the hero. */
-export const ticker = ['Node.js', 'TypeScript', 'React', 'Next.js', 'Express', 'FastAPI', 'Django', 'MongoDB', 'PostgreSQL', 'PostGIS', 'Redis', 'WebSockets', 'Socket.io', 'Flutter', 'Docker', 'AI agents', 'LLMs', 'Tailwind', 'Prisma', 'Vercel']
+export const ticker = ['Node.js', 'TypeScript', 'React', 'Next.js', 'Express', 'FastAPI', 'Django', 'MongoDB', 'PostgreSQL', 'PostGIS', 'Redis', 'WebSockets', 'Socket.io', 'Flutter', 'Docker', 'AI agents', 'LLMs', 'OpenCV', 'PyTorch', 'MediaPipe', 'Tailwind', 'Prisma', 'Vercel']
 
 export const experience: Role[] = [
   {
@@ -514,6 +534,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Data', items: ['MongoDB', 'PostgreSQL', 'PostGIS', 'Redis', 'Prisma', 'SQLite / Turso'] },
   { group: 'Real-time & integrations', items: ['WebSockets', 'Socket.io', 'Webhooks', 'GoHighLevel', 'Cal.com', 'Calendly', 'Google Calendar'] },
   { group: 'AI', items: ['AI agents', 'Multi-agent orchestration', 'LLM integration', 'RAG', 'Groq', 'Claude API', 'Sentiment analysis', 'OCR'] },
+  { group: 'Computer vision', items: ['OpenCV', 'MediaPipe', 'PyTorch', 'CNNs', 'ONNX', 'Image segmentation', 'Hand tracking'] },
   { group: 'Security', items: ['JWT', 'OAuth', 'RBAC', 'Rate limiting', 'Input validation'] },
   { group: 'Practice', items: ['Git', 'Docker', 'CI/CD', 'Vercel', 'Agile', 'Automated testing'] },
 ]

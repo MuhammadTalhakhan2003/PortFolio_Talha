@@ -3,6 +3,7 @@ import { readStored, writeStored } from '../lib/storage'
 
 export const THEMES = [
   { id: 'classic', label: 'Classic', note: 'Ivory parchment, ink and gold leaf' },
+  { id: 'onyx', label: 'Onyx', note: 'Classic after dark: black lacquer and champagne gold' },
   { id: 'light', label: 'Daylight', note: 'Cloud white, graphite and honey' },
   { id: 'dark', label: 'Noir', note: 'Deep graphite and sunshine yellow' },
   { id: 'terminal', label: 'Terminal', note: 'Phosphor green on black' },

@@ -8,6 +8,7 @@ import { ContinuousTabs } from './watermelon/ContinuousTabs'
 const FILTERS: { id: 'all' | Category; label: string }[] = [
   { id: 'all', label: 'All work' },
   { id: 'ai', label: 'AI products' },
+  { id: 'vision', label: 'Computer vision' },
   { id: 'apps', label: 'Web apps' },
   { id: 'tools', label: 'Dev tools' },
   { id: 'games', label: 'Games & 3D' },
@@ -56,25 +57,57 @@ export function Projects() {
   )
 }
 
+function MediaPicture({ f }: { f: Featured }) {
+  if (f.image) return <img src={f.image.src} width={f.image.width} height={f.image.height} alt={f.image.alt} loading="lazy" />
+  if (!f.poster) return null
+  return (
+    <span className="poster" role="img" aria-label={`${f.poster.title}: ${f.poster.lines.join('. ')}`}>
+      <span className="poster-title">{f.poster.title}</span>
+      {f.poster.lines.map((l) => (
+        <span className="poster-line" key={l}>
+          {l}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/** Screenshot that links to the product, or, when the product has a demo clip, a play button that swaps in the video. */
+function FeatMedia({ f }: { f: Featured }) {
+  const [playing, setPlaying] = useState(false)
+  if (!f.video) {
+    return (
+      <a className="feat-media" href={f.links[0].url} target="_blank" rel="noopener" tabIndex={-1}>
+        <MediaPicture f={f} />
+      </a>
+    )
+  }
+  return (
+    <div className={`feat-media has-video${playing ? ' is-playing' : ''}`}>
+      {playing ? (
+        // Started by a click, so it may play with sound; the video only downloads at this point.
+        <video src={f.video.src} poster={f.image?.src} controls autoPlay playsInline aria-label={`${f.name} demo video`} />
+      ) : (
+        <>
+          <MediaPicture f={f} />
+          <button type="button" className="feat-play" onClick={() => setPlaying(true)} aria-label={f.video.label}>
+            <span className="feat-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+              </svg>
+            </span>
+            <span className="feat-play-text">Watch the demo</span>
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
+
 function FeaturedRow({ f, flip, hidden }: { f: Featured; flip: boolean; hidden: boolean }) {
   return (
     <article className={`feat${flip ? ' feat-flip' : ''}`} id={f.name.split(' ')[0].toLowerCase()} data-reveal hidden={hidden}>
-      <a className="feat-media" href={f.links[0].url} target="_blank" rel="noopener" tabIndex={-1}>
-        {f.image ? (
-          <img src={f.image.src} width={f.image.width} height={f.image.height} alt={f.image.alt} loading="lazy" />
-        ) : (
-          f.poster && (
-            <span className="poster" role="img" aria-label={`${f.poster.title}: ${f.poster.lines.join(". ")}`}>
-              <span className="poster-title">{f.poster.title}</span>
-              {f.poster.lines.map((l) => (
-                <span className="poster-line" key={l}>
-                  {l}
-                </span>
-              ))}
-            </span>
-          )
-        )}
-      </a>
+      <FeatMedia f={f} />
       <div className="feat-text">
         <p className="meta">
           {f.kind} · {f.credit}

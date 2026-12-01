@@ -77,18 +77,65 @@ describe('App', () => {
     expect(screen.getByAltText(/Notara home page in dark mode/)).toBeInTheDocument()
   })
 
-  it('features Lahore Rush as the newest launch, with play, code and screenshot', () => {
+  it('features Maestro as the newest launch, with live site, code, screenshot and an inline demo', async () => {
+    const user = userEvent.setup()
     render(<App />)
-    expect(screen.getByRole('link', { name: /Just launched: Lahore Rush/ })).toHaveAttribute('href', '#lahore')
+    expect(screen.getByRole('link', { name: /Just launched: Maestro/ })).toHaveAttribute('href', '#maestro')
+    const row = document.getElementById('maestro') as HTMLElement
+    expect(row).not.toBeNull()
+    expect(within(row).getByRole('heading', { level: 3, name: 'Maestro' })).toBeInTheDocument()
+    expect(within(row).getByRole('link', { name: /Open Maestro/ })).toHaveAttribute('href', 'https://maestro-gestures.vercel.app')
+    expect(within(row).getByRole('link', { name: /^Code/ })).toHaveAttribute('href', 'https://github.com/MuhammadTalhakhan2003/Maestro')
+    expect(within(row).getByAltText(/Maestro: a glowing neon kaleidoscope/)).toBeInTheDocument()
+    const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
+    expect(order.indexOf('maestro')).toBe(0)
+    // the demo video is only created (and downloaded) once the visitor asks for it
+    expect(row.querySelector('video')).toBeNull()
+    await user.click(within(row).getByRole('button', { name: /Play the Maestro demo/ }))
+    expect(row.querySelector('video')).toHaveAttribute('src', 'https://maestro-gestures.vercel.app/assets/maestro_demo.mp4')
+  })
+
+  it('filters selected work to computer vision', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('tab', { name: /Computer vision/ }))
+    const visible = Array.from(document.querySelectorAll<HTMLElement>('.feat')).filter((el) => !el.hidden).map((el) => el.id)
+    expect(visible).toEqual(['maestro'])
+  })
+
+  it('offers the Onyx theme, which keeps the dark FileFlip screenshot', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Choose a theme' }))
+    await user.click(screen.getByRole('menuitemradio', { name: /Onyx/ }))
+    expect(document.documentElement).toHaveAttribute('data-theme', 'onyx')
+    expect(localStorage.getItem('theme')).toBe('onyx')
+    expect(screen.getByAltText(/FileFlip home page in dark mode/)).toBeInTheDocument()
+  })
+
+  it('recognises computer vision skills in the stack check', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const box = screen.getByLabelText(/Job post or brief/)
+    await user.clear(box)
+    await user.type(box, 'Computer vision engineer: OpenCV, PyTorch and MediaPipe.')
+    await user.click(screen.getByRole('button', { name: 'Check fit' }))
+    const result = screen.getByTestId('fit-result')
+    expect(within(result).getByText('100%')).toBeInTheDocument()
+    expect(within(result).getAllByText(/Maestro/).length).toBeGreaterThan(0)
+  })
+
+  it('features Lahore Rush right after Maestro, with play, code and screenshot', () => {
+    render(<App />)
     const row = document.getElementById('lahore') as HTMLElement
     expect(row).not.toBeNull()
     expect(within(row).getByRole('heading', { level: 3, name: 'Lahore Rush' })).toBeInTheDocument()
     expect(within(row).getByRole('link', { name: /Play Lahore Rush/ })).toHaveAttribute('href', 'https://lahore-rush.vercel.app')
     expect(within(row).getByRole('link', { name: /^Code/ })).toHaveAttribute('href', 'https://github.com/MuhammadTalhakhan2003/lahore-rush')
     expect(within(row).getByAltText(/Lahore Rush: a rider on a red 125/)).toBeInTheDocument()
-    // the newest build leads the list, ahead of its prequel Rikshaw Rush
+    // Lahore Rush follows the newest build, Maestro, ahead of its prequel Rikshaw Rush
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('lahore')).toBe(0)
+    expect(order.indexOf('lahore')).toBe(1)
     expect(order.indexOf('lahore')).toBeLessThan(order.indexOf('rikshaw'))
   })
 
@@ -103,7 +150,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Rikshaw Rush: a decorated green rickshaw/)).toBeInTheDocument()
     // Rikshaw Rush follows Lahore Rush, ahead of SaaSquatch Signal
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('rikshaw')).toBe(1)
+    expect(order.indexOf('rikshaw')).toBe(2)
     expect(order.indexOf('rikshaw')).toBeLessThan(order.indexOf('saasquatch'))
   })
 
@@ -118,7 +165,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/SaaSquatch Signal results/)).toBeInTheDocument()
     // SaaSquatch Signal follows Rikshaw Rush, ahead of Prova
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('saasquatch')).toBe(2)
+    expect(order.indexOf('saasquatch')).toBe(3)
     expect(order.indexOf('saasquatch')).toBeLessThan(order.indexOf('prova'))
   })
 
@@ -131,7 +178,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Prova build page/)).toBeInTheDocument()
     // Prova sits right after SaaSquatch Signal, ahead of Hivewright
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('prova')).toBe(3)
+    expect(order.indexOf('prova')).toBe(4)
     expect(order.indexOf('prova')).toBeLessThan(order.indexOf('hivewright'))
   })
 
@@ -145,7 +192,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Hivewright live run/)).toBeInTheDocument()
     // newer builds come first: Hivewright sits right after Prova, ahead of Qasid
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('hivewright')).toBe(4)
+    expect(order.indexOf('hivewright')).toBe(5)
     expect(order.indexOf('hivewright')).toBeLessThan(order.indexOf('qasid'))
   })
 
