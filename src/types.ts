@@ -34,7 +34,14 @@ export interface Project {
   image?: Shot
 }
 
-export type Category = 'ai' | 'apps' | 'tools' | 'games'
+export type Category = 'ai' | 'vision' | 'apps' | 'tools' | 'games'
+
+/** A short demo clip that plays in place of the screenshot when the visitor asks for it. */
+export interface DemoVideo {
+  src: string
+  /** Accessible label for the play button, e.g. "Play the Maestro demo (84 s)". */
+  label: string
+}
 
 /** Headline project shown as a large alternating row. */
 export interface Featured {
@@ -50,6 +57,8 @@ export interface Featured {
   image?: Shot
   /** Shown instead of a screenshot when the product has none to publish. */
   poster?: { title: string; lines: string[] }
+  /** Optional inline demo: a play button on the screenshot swaps it for this video. */
+  video?: DemoVideo
 }
 
 export interface Launch {
