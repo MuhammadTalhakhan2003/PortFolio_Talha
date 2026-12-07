@@ -57,6 +57,7 @@ export const SKILLS: SkillEntry[] = [
   { name: 'Prisma', aliases: ['prisma', 'orm'], has: true, where: 'Paperly' },
   { name: 'Redis', aliases: ['redis'], has: true, where: 'Hifazat (Django Channels)' },
   { name: 'Query optimisation', aliases: ['indexing', 'query optimization', 'query optimisation', 'performance tuning'], has: true, where: 'upcover' },
+  { name: 'Unity', aliases: ['unity', 'unity3d', 'unity 3d', 'unity engine'], has: true, where: 'PATANG and SAAYA Android builds' },
   { name: 'Computer vision', aliases: ['computer vision', 'image processing', 'video analytics'], has: true, where: 'Maestro: hand tracking, segmentation, shape recognition' },
   { name: 'OpenCV', aliases: ['opencv', 'cv2'], has: true, where: 'Maestro' },
   { name: 'MediaPipe', aliases: ['mediapipe'], has: true, where: 'Maestro hand tracking' },
