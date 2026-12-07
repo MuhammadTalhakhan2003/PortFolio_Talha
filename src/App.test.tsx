@@ -77,10 +77,28 @@ describe('App', () => {
     expect(screen.getByAltText(/Notara home page in dark mode/)).toBeInTheDocument()
   })
 
-  it('features Maestro as the newest launch, with live site, code, screenshot and an inline demo', async () => {
+  it('features PATANG as the newest launch, with play link, screenshot and an inline gameplay video', async () => {
     const user = userEvent.setup()
     render(<App />)
-    expect(screen.getByRole('link', { name: /Just launched: Maestro/ })).toHaveAttribute('href', '#maestro')
+    expect(screen.getByRole('link', { name: /Just launched: PATANG/ })).toHaveAttribute('href', '#patang')
+    const row = document.getElementById('patang') as HTMLElement
+    expect(row).not.toBeNull()
+    expect(within(row).getByRole('heading', { level: 3, name: 'PATANG' })).toBeInTheDocument()
+    expect(within(row).getByRole('link', { name: /Play PATANG/ })).toHaveAttribute('href', 'https://patang-blue.vercel.app')
+    expect(within(row).getByAltText(/PATANG: a pink kite over the gold PATANG title/)).toBeInTheDocument()
+    // the newest build leads the list, ahead of Maestro
+    const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
+    expect(order.indexOf('patang')).toBe(0)
+    expect(order.indexOf('patang')).toBeLessThan(order.indexOf('maestro'))
+    // the gameplay video is only created (and downloaded) once the visitor asks for it
+    expect(row.querySelector('video')).toBeNull()
+    await user.click(within(row).getByRole('button', { name: /Play the PATANG gameplay video/ }))
+    expect(row.querySelector('video')).toHaveAttribute('src', 'https://patang-blue.vercel.app/patang-demo.mp4')
+  })
+
+  it('features Maestro right after PATANG, with live site, code, screenshot and an inline demo', async () => {
+    const user = userEvent.setup()
+    render(<App />)
     const row = document.getElementById('maestro') as HTMLElement
     expect(row).not.toBeNull()
     expect(within(row).getByRole('heading', { level: 3, name: 'Maestro' })).toBeInTheDocument()
@@ -88,7 +106,7 @@ describe('App', () => {
     expect(within(row).getByRole('link', { name: /^Code/ })).toHaveAttribute('href', 'https://github.com/MuhammadTalhakhan2003/Maestro')
     expect(within(row).getByAltText(/Maestro: a glowing neon kaleidoscope/)).toBeInTheDocument()
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('maestro')).toBe(0)
+    expect(order.indexOf('maestro')).toBe(1)
     // the demo video is only created (and downloaded) once the visitor asks for it
     expect(row.querySelector('video')).toBeNull()
     await user.click(within(row).getByRole('button', { name: /Play the Maestro demo/ }))
@@ -135,7 +153,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Lahore Rush: a rider on a red 125/)).toBeInTheDocument()
     // Lahore Rush follows the newest build, Maestro, ahead of its prequel Rikshaw Rush
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('lahore')).toBe(1)
+    expect(order.indexOf('lahore')).toBe(2)
     expect(order.indexOf('lahore')).toBeLessThan(order.indexOf('rikshaw'))
   })
 
@@ -150,7 +168,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Rikshaw Rush: a decorated green rickshaw/)).toBeInTheDocument()
     // Rikshaw Rush follows Lahore Rush, ahead of SaaSquatch Signal
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('rikshaw')).toBe(2)
+    expect(order.indexOf('rikshaw')).toBe(3)
     expect(order.indexOf('rikshaw')).toBeLessThan(order.indexOf('saasquatch'))
   })
 
@@ -165,7 +183,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/SaaSquatch Signal results/)).toBeInTheDocument()
     // SaaSquatch Signal follows Rikshaw Rush, ahead of Prova
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('saasquatch')).toBe(3)
+    expect(order.indexOf('saasquatch')).toBe(4)
     expect(order.indexOf('saasquatch')).toBeLessThan(order.indexOf('prova'))
   })
 
@@ -178,7 +196,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Prova build page/)).toBeInTheDocument()
     // Prova sits right after SaaSquatch Signal, ahead of Hivewright
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('prova')).toBe(4)
+    expect(order.indexOf('prova')).toBe(5)
     expect(order.indexOf('prova')).toBeLessThan(order.indexOf('hivewright'))
   })
 
@@ -192,7 +210,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Hivewright live run/)).toBeInTheDocument()
     // newer builds come first: Hivewright sits right after Prova, ahead of Qasid
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('hivewright')).toBe(5)
+    expect(order.indexOf('hivewright')).toBe(6)
     expect(order.indexOf('hivewright')).toBeLessThan(order.indexOf('qasid'))
   })
 

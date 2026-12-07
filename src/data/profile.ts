@@ -27,6 +27,7 @@ export const profile = {
 
 /** Words the hero headline cycles through: "I build …". */
 export const builds = [
+  'kite fights you win by flying higher.',
   'studios you conduct with your bare hands.',
   '3D games that race through Karachi.',
   'lead lists that rank who to call first.',
@@ -47,7 +48,7 @@ export const builds = [
 ]
 
 export const lede =
-  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, from Maestro, a computer-vision studio you conduct with your hands, to 3D browser games set in Lahore and Karachi, multi-agent AI, developer tools and FileFlip, a free toolkit of 61 PDF and image tools. Every one of them is below, with live links and source code.'
+  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, from PATANG, a one-touch kite-fighting game for the web and Android, and Maestro, a computer-vision studio you conduct with your hands, to 3D browser games set in Lahore and Karachi, multi-agent AI, developer tools and FileFlip, a free toolkit of 61 PDF and image tools. Every one of them is below, with live links and source code.'
 
 export const links: Link[] = [
   { label: 'GitHub', url: GH },
@@ -98,12 +99,30 @@ export const launch: Launch = {
 
 /** Hero "Just launched" pill: points at the newest product's row in Selected work. */
 export const newest = {
-  name: 'Maestro',
-  blurb: 'draw, write and present with your bare hands',
-  anchor: '#maestro',
+  name: 'PATANG',
+  blurb: 'a one-touch kite fight over the rooftops, on web and Android',
+  anchor: '#patang',
 }
 
 export const featured: Featured[] = [
+  {
+    name: 'PATANG',
+    category: 'games',
+    kind: 'Mobile game · Web + Android · New',
+    credit: 'Solo build',
+    summary: 'A one-touch kite fight over the old city’s rooftops, built for the hyper-casual market. Hold to rise, let go to dive, and when two strings cross the higher kite cuts the other: bo kata! Outclimb hunter kites that chase your height, slip past pigeons and the cheel, chain cuts into combos and fly from subah to raat. Every level is generated from its number, so each player meets the same level 7. It plays in the browser and as a native Android app.',
+    highlights: [
+      'Everything is drawn in code with no image files: the rooftops with water tanks, laundry lines and dish antennas, the kids in kurta shalwar working the charkhi, the kites, the skyline and the night-time windows',
+      'Ported to Unity for Android with a small Canvas-style mesh renderer and a one-pass outline text shader, so the drawing code carried over almost line for line. The C# rules reproduce the web build’s autopilot runs to the frame on every test level',
+      'All sound is synthesised with Web Audio (the string’s zing, coins, a dhol and tumbi loop), and the trailer’s soundtrack is rendered offline from the gameplay event log so it lines up with every frame',
+    ],
+    stack: ['JavaScript', 'Canvas 2D', 'Web Audio', 'Vite', 'Unity', 'C#', 'HLSL', 'Android', 'Vercel'],
+    links: [
+      { label: 'Play PATANG', url: 'https://patang-blue.vercel.app' },
+    ],
+    image: { src: asset('images/patang.webp'), width: 1200, height: 675, alt: 'PATANG: a pink kite over the gold PATANG title and the Urdu پتنگ بازی against a sunset skyline, beside two phones showing a BO KATA! combo and a three-star level clear' },
+    video: { src: 'https://patang-blue.vercel.app/patang-demo.mp4', label: 'Play the PATANG gameplay video (30 seconds)' },
+  },
   {
     name: 'Maestro',
     category: 'vision',
