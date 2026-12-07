@@ -166,10 +166,35 @@ describe('App', () => {
     expect(within(row).getByRole('link', { name: /^Code/ })).toHaveAttribute('href', 'https://github.com/MuhammadTalhakhan2003/rikshaw-rush')
     expect(within(row).getByRole('link', { name: /Watch demo/ })).toHaveAttribute('href', 'https://lnkd.in/p/dwJ8JBTJ')
     expect(within(row).getByAltText(/Rikshaw Rush: a decorated green rickshaw/)).toBeInTheDocument()
-    // Rikshaw Rush follows Lahore Rush, ahead of SaaSquatch Signal
+    // Rikshaw Rush follows Lahore Rush, ahead of the Karachi heist games
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
     expect(order.indexOf('rikshaw')).toBe(3)
-    expect(order.indexOf('rikshaw')).toBeLessThan(order.indexOf('saasquatch'))
+    expect(order.indexOf('rikshaw')).toBeLessThan(order.indexOf('saaya'))
+  })
+
+  it('features SAAYA after Rikshaw Rush, with play link and screenshot', () => {
+    render(<App />)
+    const row = document.getElementById('saaya') as HTMLElement
+    expect(row).not.toBeNull()
+    expect(within(row).getByRole('heading', { level: 3, name: 'SAAYA' })).toBeInTheDocument()
+    expect(within(row).getByRole('link', { name: /Play SAAYA/ })).toHaveAttribute('href', 'https://chalaak-sneak.vercel.app')
+    expect(within(row).getByAltText(/SAAYA: the gold SAAYA title/)).toBeInTheDocument()
+    // SAAYA, the newer heist game, comes before CHALAAK
+    const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
+    expect(order.indexOf('saaya')).toBe(4)
+    expect(order.indexOf('saaya')).toBeLessThan(order.indexOf('chalaak'))
+  })
+
+  it('features CHALAAK after SAAYA, with play link and screenshot', () => {
+    render(<App />)
+    const row = document.getElementById('chalaak') as HTMLElement
+    expect(row).not.toBeNull()
+    expect(within(row).getByRole('heading', { level: 3, name: 'CHALAAK' })).toBeInTheDocument()
+    expect(within(row).getByRole('link', { name: /Play CHALAAK/ })).toHaveAttribute('href', 'https://chalaak.vercel.app')
+    expect(within(row).getByAltText(/CHALAAK: the gold CHALAAK title/)).toBeInTheDocument()
+    const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
+    expect(order.indexOf('chalaak')).toBe(5)
+    expect(order.indexOf('chalaak')).toBeLessThan(order.indexOf('saasquatch'))
   })
 
   it('features SaaSquatch Signal with live, code, demo and screenshot', () => {
@@ -181,9 +206,9 @@ describe('App', () => {
     expect(within(row).getByRole('link', { name: /^Code/ })).toHaveAttribute('href', 'https://github.com/MuhammadTalhakhan2003/saasquatch-signal')
     expect(within(row).getByRole('link', { name: /Watch demo/ })).toHaveAttribute('href', expect.stringContaining('loom.com'))
     expect(within(row).getByAltText(/SaaSquatch Signal results/)).toBeInTheDocument()
-    // SaaSquatch Signal follows Rikshaw Rush, ahead of Prova
+    // SaaSquatch Signal follows the games, ahead of Prova
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('saasquatch')).toBe(4)
+    expect(order.indexOf('saasquatch')).toBe(6)
     expect(order.indexOf('saasquatch')).toBeLessThan(order.indexOf('prova'))
   })
 
@@ -196,7 +221,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Prova build page/)).toBeInTheDocument()
     // Prova sits right after SaaSquatch Signal, ahead of Hivewright
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('prova')).toBe(5)
+    expect(order.indexOf('prova')).toBe(7)
     expect(order.indexOf('prova')).toBeLessThan(order.indexOf('hivewright'))
   })
 
@@ -210,7 +235,7 @@ describe('App', () => {
     expect(within(row).getByAltText(/Hivewright live run/)).toBeInTheDocument()
     // newer builds come first: Hivewright sits right after Prova, ahead of Qasid
     const order = Array.from(document.querySelectorAll('.feat')).map((el) => el.id)
-    expect(order.indexOf('hivewright')).toBe(6)
+    expect(order.indexOf('hivewright')).toBe(8)
     expect(order.indexOf('hivewright')).toBeLessThan(order.indexOf('qasid'))
   })
 

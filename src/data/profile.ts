@@ -30,6 +30,7 @@ export const builds = [
   'kite fights you win by flying higher.',
   'studios you conduct with your bare hands.',
   '3D games that race through Karachi.',
+  'heists across night-time Karachi.',
   'lead lists that rank who to call first.',
   'CI that tests any repo with zero config.',
   'AI teams that plan, delegate and review their own work.',
@@ -48,7 +49,7 @@ export const builds = [
 ]
 
 export const lede =
-  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, from PATANG, a one-touch kite-fighting game for the web and Android, and Maestro, a computer-vision studio you conduct with your hands, to 3D browser games set in Lahore and Karachi, multi-agent AI, developer tools and FileFlip, a free toolkit of 61 PDF and image tools. Every one of them is below, with live links and source code.'
+  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, from PATANG, a one-touch kite-fighting game for the web and Android, and Maestro, a computer-vision studio you conduct with your hands, to 3D browser games set in Lahore and Karachi, the Karachi heist games SAAYA and CHALAAK, multi-agent AI, developer tools and FileFlip, a free toolkit of 61 PDF and image tools. Every one of them is below, with live links and source code.'
 
 export const links: Link[] = [
   { label: 'GitHub', url: GH },
@@ -178,6 +179,40 @@ export const featured: Featured[] = [
       { label: 'Watch demo', url: 'https://lnkd.in/p/dwJ8JBTJ' },
     ],
     image: { src: asset('images/rikshaw-rush.webp'), width: 1200, height: 675, alt: 'Rikshaw Rush: a decorated green rickshaw speeding down a neon-lit Shahrah-e-Faisal at night in a 3D browser game' },
+  },
+  {
+    name: 'SAAYA',
+    category: 'games',
+    kind: 'Mobile game · Web + Android · New',
+    credit: 'Solo build',
+    summary: 'A one-touch stealth climber set on Karachi’s apartment blocks at night. Hold to sneak up the drainpipe, let go to freeze, and never move while a light is on you. Guards cough before they turn their torch on, but some coughs are fakes; window watchers and load-shedding blackouts (“Bijli gayi!”) change the rhythm. Every building, from Burns Road Flats to Lyari Court, is generated from its level number.',
+    highlights: [
+      'Retention built in: heist streaks that raise the payout by 25% per heist up to +100%, a Chalaak Mode fever for near misses, a daily bonus, ranks from Naya Chor to Afsanvi Chor and a wardrobe of outfits bought with stolen cash',
+      'Player accounts with Clerk: progress, cash, wardrobe and stats are saved on the device and, once signed in, synced to the player’s account',
+      'Ported to Unity for Android with sprites and synthesised audio exported straight from the web build, so both versions look and sound the same',
+    ],
+    stack: ['JavaScript', 'Canvas 2D', 'Web Audio', 'Vite', 'Clerk', 'Unity', 'C#', 'Android', 'Vercel'],
+    links: [
+      { label: 'Play SAAYA', url: 'https://chalaak-sneak.vercel.app' },
+    ],
+    image: { src: asset('images/saaya.webp'), width: 1200, height: 675, alt: 'SAAYA: the gold SAAYA title and Karachi Nights beside two phones, one with the thief climbing a drainpipe past a guard’s torch and one showing a Heist Done screen worth Rs 490' },
+  },
+  {
+    name: 'CHALAAK',
+    category: 'games',
+    kind: 'Stealth platformer · Desktop + mobile',
+    credit: 'Solo build',
+    summary: 'A stealth-heist platformer in night-time Karachi. Seth Kanjoos ran off with the whole mohalla’s committee money, and Chalaak, trained by Ustad Jee, steals it back one building at a time across six heists: a Jodia Bazaar godown, the Saddar sarafa bazaar, an I.I. Chundrigar bank, a Clifton bungalow, Kanjoos Tower and the Keamari port. Hide in the shadows, pick locks, crack safes, hack cameras and earn up to three stars for loot and for never being seen.',
+    highlights: [
+      'Guards, dogs and robots with raycast vision cones, noise and alarms, plus gadgets bought in Ustad Jee’s shop: a coin to distract, a smoke bomb and an EMP',
+      'Lockpicking, safe-dial, hacking and keypad mini-games, motion-comic story panels and a city map for picking the next heist',
+      'No image or audio files: characters, props and lighting are drawn with Canvas 2D, the noir-jazz score adapts as you play, and a reachability check proves every level can be finished',
+    ],
+    stack: ['JavaScript', 'Canvas 2D', 'Web Audio', 'Vite', 'Vercel'],
+    links: [
+      { label: 'Play CHALAAK', url: 'https://chalaak.vercel.app' },
+    ],
+    image: { src: asset('images/chalaak.webp'), width: 1200, height: 675, alt: 'CHALAAK: the gold CHALAAK title and The Karachi Heists over a dark godown, with the masked thief carrying a loot bag past a guard with a flashlight' },
   },
   {
     name: 'SaaSquatch Signal',
