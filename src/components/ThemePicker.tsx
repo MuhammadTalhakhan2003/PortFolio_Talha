@@ -7,7 +7,7 @@ interface Props {
   onTheme: (t: Theme, origin?: { x: number; y: number }) => void
 }
 
-/** Swatch menu for the four themes. Closes on Escape, outside click or a choice. */
+/** Swatch menu for every theme. Closes on Escape, outside click or a choice. */
 export function ThemePicker({ theme, onTheme }: Props) {
   const [open, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)

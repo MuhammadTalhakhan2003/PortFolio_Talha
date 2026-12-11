@@ -6,9 +6,9 @@ Portfolio of **Muhammad Talha Khan**, Full Stack Software Engineer (Node.js · M
 
 **Live:** https://muhammadtalhakhan2003.github.io/PortFolio_Talha/
 
-Newest: **[PATANG](https://patang-blue.vercel.app)**, a one-touch kite-fighting game for the web and Android. Before it, **[Maestro](https://maestro-gestures.vercel.app)**, a computer-vision studio you conduct with your hands ([code](https://github.com/MuhammadTalhakhan2003/Maestro)). Also featuring **[FileFlip](https://fileflip-gules.vercel.app/)**, a free toolkit of 61 PDF and image tools ([code](https://github.com/MuhammadTalhakhan2003/fileflip)), plus [Paperly](https://github.com/MuhammadTalhakhan2003/Paperly), [Hifazat](https://github.com/MuhammadTalhakhan2003/Hifazat-FYP) and Chatley.ai.
+Newest: **[VOLTLINE](https://voltline-pi.vercel.app)**, a neon-city 3D runner built with Three.js and Blender. Before it, **[PATANG](https://patang-blue.vercel.app)**, a one-touch kite-fighting game for the web and Android, and **[Maestro](https://maestro-gestures.vercel.app)**, a computer-vision studio you conduct with your hands ([code](https://github.com/MuhammadTalhakhan2003/Maestro)). Also featuring **[FileFlip](https://fileflip-gules.vercel.app/)**, a free toolkit of 61 PDF and image tools ([code](https://github.com/MuhammadTalhakhan2003/fileflip)), plus [Paperly](https://github.com/MuhammadTalhakhan2003/Paperly), [Hifazat](https://github.com/MuhammadTalhakhan2003/Hifazat-FYP) and Chatley.ai.
 
-Open it in a specific theme: `?theme=classic` (default), `?theme=onyx`, `?theme=light`, `?theme=dark`, `?theme=terminal` or `?theme=mughal`.
+Open it in a specific theme: `?theme=classic` (default), `?theme=onyx`, `?theme=light`, `?theme=dark`, `?theme=terminal`, `?theme=mughal`, `?theme=volt`, `?theme=synthwave` or `?theme=ajrak`.
 
 ---|---|
 | Recruiters | https://muhammadtalhakhan2003.github.io/PortFolio_Talha/ |
@@ -30,7 +30,7 @@ Open it in a specific theme: `?theme=classic` (default), `?theme=onyx`, `?theme=
 
 ## Features
 
-- **Six themes.** Classic (ivory parchment, ink and gold leaf, with a drop cap and gilt frames), Onyx (Classic after dark: black lacquer, champagne gold and ivory), Daylight, Noir, Terminal and Mughal (emerald and gold, with a jaali lattice). Switching grows the new theme out of the click with the View Transitions API. `?theme=` links preset one.
+- **Nine themes.** Classic (ivory parchment, ink and gold leaf, with a drop cap and gilt frames), Onyx (Classic after dark: black lacquer, champagne gold and ivory), Daylight, Noir, Terminal, Mughal (emerald and gold, with a jaali lattice), Volt (near-black, dot grid and electric lime in Geist), Synthwave (neon magenta and cyan over a glowing perspective grid) and Ajrak (Sindhi block print: madder red and indigo on cotton). Switching grows the new theme out of the click with the View Transitions API. `?theme=` links preset one.
 - **Command menu.** ⌘K / Ctrl+K (or `/`) to jump to a section, switch theme, open a project or copy contact details. `T` cycles themes.
 - **Inline demo videos.** A featured project can carry a demo clip: a “Watch the demo” button on its screenshot swaps in the video, which only downloads when asked for. Maestro and PATANG use it.
 - **Work filters** by category: AI products, Computer vision, Web apps, Dev tools, and Games & 3D.

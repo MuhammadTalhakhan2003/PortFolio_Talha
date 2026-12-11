@@ -2,17 +2,23 @@ import { useCallback, useEffect, useState } from 'react'
 import { readStored, writeStored } from '../lib/storage'
 
 export const THEMES = [
-  { id: 'classic', label: 'Classic', note: 'Ivory parchment, ink and gold leaf' },
-  { id: 'onyx', label: 'Onyx', note: 'Classic after dark: black lacquer and champagne gold' },
-  { id: 'light', label: 'Daylight', note: 'Cloud white, graphite and honey' },
-  { id: 'dark', label: 'Noir', note: 'Deep graphite and sunshine yellow' },
-  { id: 'terminal', label: 'Terminal', note: 'Phosphor green on black' },
-  { id: 'mughal', label: 'Mughal', note: 'Emerald and gold, from Lahore' },
+  { id: 'classic', label: 'Classic', note: 'Ivory parchment, ink and gold leaf', dark: false },
+  { id: 'onyx', label: 'Onyx', note: 'Classic after dark: black lacquer and champagne gold', dark: true },
+  { id: 'light', label: 'Daylight', note: 'Cloud white, graphite and honey', dark: false },
+  { id: 'dark', label: 'Noir', note: 'Deep graphite and sunshine yellow', dark: true },
+  { id: 'terminal', label: 'Terminal', note: 'Phosphor green on black', dark: true },
+  { id: 'mughal', label: 'Mughal', note: 'Emerald and gold, from Lahore', dark: true },
+  { id: 'volt', label: 'Volt', note: 'Near-black, dot grid and electric lime', dark: true },
+  { id: 'synthwave', label: 'Synthwave', note: 'Neon magenta and cyan over a midnight grid', dark: true },
+  { id: 'ajrak', label: 'Ajrak', note: 'Sindhi block print: madder red and indigo on cotton', dark: false },
 ] as const
 
 export type Theme = (typeof THEMES)[number]['id']
 
 const isTheme = (v: string | null): v is Theme => THEMES.some((t) => t.id === v)
+
+/** Dark themes get the dark product screenshots. */
+export const isDarkTheme = (id: Theme) => THEMES.find((t) => t.id === id)?.dark ?? false
 
 function systemTheme(): Theme {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
