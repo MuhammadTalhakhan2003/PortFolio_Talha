@@ -27,6 +27,7 @@ export const profile = {
 
 /** Words the hero headline cycles through: "I build …". */
 export const builds = [
+  'neon cities you outrun at night.',
   'kite fights you win by flying higher.',
   'studios you conduct with your bare hands.',
   '3D games that race through Karachi.',
@@ -49,7 +50,7 @@ export const builds = [
 ]
 
 export const lede =
-  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, from PATANG, a one-touch kite-fighting game for the web and Android, and Maestro, a computer-vision studio you conduct with your hands, to 3D browser games set in Lahore and Karachi, the Karachi heist games SAAYA and CHALAAK, multi-agent AI, developer tools and FileFlip, a free toolkit of 61 PDF and image tools. Every one of them is below, with live links and source code.'
+  'I take ideas from a blank page to a live product: the API, the database, the real-time layer and the interface people touch. By day I build AI agents for Chatley.ai. By night I ship my own products, from VOLTLINE, a neon-city 3D runner with Blender-built trains and characters, PATANG, a one-touch kite-fighting game for the web and Android, and Maestro, a computer-vision studio you conduct with your hands, to 3D browser games set in Lahore and Karachi, the Karachi heist games SAAYA and CHALAAK, multi-agent AI, developer tools and FileFlip, a free toolkit of 61 PDF and image tools. Every one of them is below, with live links and source code.'
 
 export const links: Link[] = [
   { label: 'GitHub', url: GH },
@@ -100,16 +101,34 @@ export const launch: Launch = {
 
 /** Hero "Just launched" pill: points at the newest product's row in Selected work. */
 export const newest = {
-  name: 'PATANG',
-  blurb: 'a one-touch kite fight over the rooftops, on web and Android',
-  anchor: '#patang',
+  name: 'VOLTLINE',
+  blurb: 'a neon-city 3D runner that plays on any screen',
+  anchor: '#voltline',
 }
 
 export const featured: Featured[] = [
   {
+    name: 'VOLTLINE',
+    category: 'games',
+    kind: '3D browser game · New',
+    credit: 'Solo build',
+    summary: 'VOLTLINE — Neon Rush is a 3D endless runner through a neon city that never sleeps. Switch between three lanes, jump, slide and ride the roofs of mag-trains, some of which roll toward you. Dodge pulsing Volt Gates, laser fences, drone bars and lane-shifting barriers, then charge the Overvolt dash to smash through it all. It has four runners with their own perks, missions, combos up to ×10, power-ups and a revive. It plays in English and Urdu and fits phones, tablets, laptops and desktops in portrait or landscape.',
+    highlights: [
+      'Every 3D model is built by one Python script in Blender: four runners with jointed limbs and glowing power packs, three train liveries, drones, gantries, a metro station and rooftops. In the game each model is merged by material and drawn as instanced meshes, so a whole street of lamps costs one draw call',
+      'Fair by design: a rolling train only spawns when a runner at full speed can still change lanes, and side-by-side Volt Gates pulse in opposite phase, so there is always a way through. An autopilot bot plays a minute at a time to check this, with one hit a minute',
+      'The look comes from bloom, ACES tone mapping and a reflection map generated from a neon scene at load. Quality drops automatically on slow phones, and all music and sound effects are synthesised with Web Audio',
+    ],
+    stack: ['Three.js', 'WebGL', 'Blender', 'Python', 'Web Audio', 'Vite', 'PWA', 'Vercel'],
+    links: [
+      { label: 'Play VOLTLINE', url: 'https://voltline-pi.vercel.app' },
+    ],
+    image: { src: asset('images/voltline.webp'), width: 1200, height: 675, alt: 'VOLTLINE: the white and lime VOLTLINE Neon Rush title beside a runner in a magenta jacket standing on a glowing lime ring, on a neon-lit track at night' },
+    video: { src: 'https://voltline-pi.vercel.app/voltline-demo.mp4', label: 'Play the VOLTLINE gameplay video (34 seconds)' },
+  },
+  {
     name: 'PATANG',
     category: 'games',
-    kind: 'Mobile game · Web + Android · New',
+    kind: 'Mobile game · Web + Android',
     credit: 'Solo build',
     summary: 'A one-touch kite fight over the old city’s rooftops, built for the hyper-casual market. Hold to rise, let go to dive, and when two strings cross the higher kite cuts the other: bo kata! Outclimb hunter kites that chase your height, slip past pigeons and the cheel, chain cuts into combos and fly from subah to raat. Every level is generated from its number, so each player meets the same level 7. It plays in the browser and as a native Android app.',
     highlights: [

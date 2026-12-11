@@ -1,5 +1,5 @@
 /* Concept: a CV set like a bound book (title page, numbered chapters, brass rules)
-   that can be re-bound in four covers: Paper, Midnight, Terminal and Mughal. */
+   that can be re-bound in nine covers: Classic, Onyx, Daylight, Noir, Terminal, Mughal, Volt, Synthwave and Ajrak. */
 
 /* ---------- Themes ---------- */
 /* Daylight: cloud white, graphite ink and a honey accent (sunshine yellow for fills). */
@@ -96,6 +96,57 @@
   --radius: 10px;
   --radius-lg: 22px;
   color-scheme: dark;
+}
+
+/* Volt: near-black with a dot grid and electric lime, set in Geist. */
+:root[data-theme="volt"] {
+  --paper: #0b0b0c; --paper-raised: #131315; --ink: #f4f4f2; --muted: #93938e; --rule: #232326;
+  --accent: #a3ff12; --accent-ink: #0b0b0c; --accent-soft: #171d0d; --brass: #a3ff12; --brass-soft: #1a220c;
+  --sun: #e8ffb8; --live: #a3ff12; --warn: #ff7a59; --wa: #22c55e; --glow: rgb(163 255 18 / .12);
+  --shadow: 0 0 0 1px rgb(255 255 255 / .03), 0 12px 30px -14px rgb(0 0 0 / .8);
+  --shadow-lift: 0 0 0 1px rgb(163 255 18 / .22), 0 24px 50px -20px rgb(0 0 0 / .9), 0 0 40px -12px rgb(163 255 18 / .25);
+  --stage: linear-gradient(135deg, #0b0b0c, #18220a);
+  --aurora-a: rgb(163 255 18 / .12); --aurora-b: rgb(79 227 255 / .07);
+  --pattern: radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  --display: "Geist", "Inter", "Segoe UI", system-ui, sans-serif;
+  --body: "Geist", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --serif: "Instrument Serif", Georgia, serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  color-scheme: dark;
+}
+
+/* Synthwave: midnight violet, neon magenta and cyan, with a perspective grid glowing on the horizon. */
+:root[data-theme="synthwave"] {
+  --paper: #0d0a1f; --paper-raised: #160f30; --ink: #f6ecff; --muted: #a99cc9; --rule: #2a1f4d;
+  --accent: #ff4fd8; --accent-ink: #12061f; --accent-soft: #231238; --brass: #4fe3ff; --brass-soft: #10233a;
+  --sun: #ff4fd8; --live: #4fe3ff; --warn: #ffb35c; --wa: #22c55e; --glow: rgb(255 79 216 / .14);
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 30px -14px rgb(0 0 0 / .8);
+  --shadow-lift: 0 0 0 1px rgb(255 79 216 / .3), 0 24px 50px -20px rgb(0 0 0 / .85), 0 0 46px -14px rgb(255 79 216 / .45);
+  --stage: linear-gradient(135deg, #12061f, #2b0e46 55%, #0a2a3d);
+  --aurora-a: rgb(255 79 216 / .22); --aurora-b: rgb(79 227 255 / .16);
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --radius: 10px;
+  --radius-lg: 18px;
+  color-scheme: dark;
+}
+
+/* Ajrak: Sindhi block print. Unbleached cotton, madder red and indigo, with a stamped star-and-diamond repeat. */
+:root[data-theme="ajrak"] {
+  --paper: #f6efe4; --paper-raised: #fffaf2; --ink: #1d1a2b; --muted: #645a55; --rule: #e4d6c3;
+  --accent: #9b1c1c; --accent-ink: #fffaf2; --accent-soft: #f3e2d6; --brass: #1f3a6b; --brass-soft: #e3e7f0;
+  --sun: #b8322a; --live: #2f6b3a; --warn: #b24a1f; --wa: #1f9d55; --glow: rgb(155 28 28 / .12);
+  --shadow: 0 1px 2px rgb(29 26 43 / .06), 0 10px 30px -12px rgb(29 26 43 / .18);
+  --shadow-lift: 0 2px 4px rgb(29 26 43 / .08), 0 26px 50px -20px rgb(29 26 43 / .32);
+  --stage: linear-gradient(135deg, #3a0c0c, #1f3a6b);
+  --aurora-a: rgb(155 28 28 / .14); --aurora-b: rgb(31 58 107 / .12);
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke-opacity='.1'%3E%3Cpath d='M28 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' stroke='%239b1c1c'/%3E%3Ccircle cx='28' cy='28' r='3' fill='%231f3a6b' fill-opacity='.1' stroke='none'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8' stroke='%231f3a6b'/%3E%3C/g%3E%3C/svg%3E");
+  --display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --radius: 4px;
+  --radius-lg: 10px;
+  color-scheme: light;
 }
 
 /* ---------- Base ---------- */
@@ -195,6 +246,9 @@ main { max-width: 1160px; margin: 0 auto; padding-inline: var(--gutter); }
 .swatch-terminal { background: conic-gradient(#060a07 0 50%, #3dff8b 0 75%, #ffc94a 0); }
 .swatch-mughal { background: conic-gradient(#0b2621 0 50%, #e5bd62 0 75%, #7fe0a8 0); }
 .swatch-onyx { background: conic-gradient(#0d0c0a 0 50%, #d9b56c 0 75%, #efe7d6 0); }
+.swatch-volt { background: radial-gradient(#a3ff12 0 22%, transparent 23%), conic-gradient(#0b0b0c 0 50%, #a3ff12 0 75%, #f4f4f2 0); }
+.swatch-synthwave { background: conic-gradient(#0d0a1f 0 50%, #ff4fd8 0 75%, #4fe3ff 0); }
+.swatch-ajrak { background: conic-gradient(#f6efe4 0 50%, #9b1c1c 0 75%, #1f3a6b 0); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -1180,3 +1234,32 @@ html { scroll-padding-top: 92px; }
   .feat-play-icon { animation: play-pulse 2.6s ease-in-out infinite; }
   @keyframes play-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
 }
+
+/* ---------- Volt, Synthwave and Ajrak flourishes ---------- */
+[data-theme="volt"] body::before, [data-theme="synthwave"] body::before { display: none; }
+[data-theme="volt"] :is(h1, h2, h3) { font-weight: 600; letter-spacing: -0.045em; }
+[data-theme="volt"] .title-page h1 em { background: none; color: var(--accent); font-family: var(--display); font-style: normal; font-weight: 700; text-shadow: 0 0 28px rgb(163 255 18 / .35); animation: none; }
+[data-theme="volt"] .btn-primary { box-shadow: 0 0 0 1px rgb(163 255 18 / .4), 0 10px 30px -10px rgb(163 255 18 / .5); }
+[data-theme="volt"] :is(.stack li, .tags li) { font-family: var(--mono); border-radius: 6px; }
+
+[data-theme="synthwave"] body {
+  background:
+    linear-gradient(to bottom, transparent 62%, rgb(255 79 216 / .07)) fixed,
+    var(--paper);
+}
+[data-theme="synthwave"] body::after {
+  content: ""; position: fixed; left: -50%; right: -50%; bottom: 0; height: 38vh; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(to right, rgb(79 227 255 / .14) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(to bottom, rgb(255 79 216 / .14) 0 1px, transparent 1px 40px);
+  transform: perspective(320px) rotateX(62deg); transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent);
+}
+[data-theme="synthwave"] .title-page h1 em { background-image: linear-gradient(100deg, #ff4fd8 10%, #ffb35c 45%, #4fe3ff 80%); }
+[data-theme="synthwave"] :is(h1, h2) { text-shadow: 0 0 24px rgb(255 79 216 / .25); }
+[data-theme="synthwave"] .btn-primary { box-shadow: 0 0 0 1px rgb(255 79 216 / .5), 0 0 28px -6px rgb(255 79 216 / .6); }
+
+[data-theme="ajrak"] :is(h1, h2, h3) { font-weight: 600; letter-spacing: -0.01em; }
+[data-theme="ajrak"] .title-page h1 em { background-image: linear-gradient(100deg, #9b1c1c 10%, #c2410c 45%, #1f3a6b 85%); }
+[data-theme="ajrak"] .chapter { border-bottom: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 14px, var(--brass) 14px 18px, transparent 18px 22px) bottom / 100% 3px no-repeat; }
+[data-theme="ajrak"] .feat-media { box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--paper-raised), 0 0 0 6px var(--brass), var(--shadow-lift); }

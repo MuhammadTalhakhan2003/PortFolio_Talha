@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { useTheme } from './hooks/useTheme'
+import { isDarkTheme, useTheme } from './hooks/useTheme'
 import { useReveal, useSpotlight, useTilt } from './hooks/useMotion'
 import { ScrollProgress } from './components/Motion'
 import { links, profile } from './data/profile'
@@ -71,7 +71,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Ticker />
-        <Launch dark={theme !== 'light' && theme !== 'classic'} />
+        <Launch dark={isDarkTheme(theme)} />
         <Projects />
         <IntroVideo />
         <Experience />
